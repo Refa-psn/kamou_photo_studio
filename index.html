@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kamou Photo Studio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">Kamou <span>Photo Studio</span></div>
+      <nav>
+        <button class="nav-btn active" data-page="home">Beranda</button>
+        <button class="nav-btn" data-page="booking">Booking</button>
+        <button class="nav-btn" data-page="pricelist">Pricelist</button>
+        <button class="nav-btn" data-page="estimasi">Estimasi Biaya</button>
+        <button class="nav-btn" data-page="admin">Admin</button>
+      </nav>
+    </header>
+
+    <!-- HOME -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>K A M O U <span>Photo Studio</span></h1>
+        <p>Family • Birthday • Prewedding • Maternity • Graduation</p>
+        <p>Selfphoto • Photobox Cream • Lift Photobox</p>
+        <div class="hours">Jam Operasional: 08.30 - 21.00</div>
+        <button class="cta" onclick="goTo('booking')">Booking Sekarang</button>
+      </div>
+    </section>
+
+    <!-- BOOKING -->
+    <section id="booking" class="page">
+      <h2>Booking Sesi Foto</h2>
+      <form id="bookingForm" class="card">
+        <label
+          >Tanggal Booking
+          <input type="date" id="tanggal" required />
+        </label>
+
+        <label
+          >Jenis Sesi
+          <select id="sesi" required>
+            <option value="">-- Pilih Sesi --</option>
+            <option value="1" data-resource="A">Selfphoto</option>
+            <option value="2" data-resource="A">Family</option>
+            <option value="3" data-resource="A">Birthday</option>
+            <option value="4" data-resource="A">Prewedding</option>
+            <option value="5" data-resource="A">Maternity</option>
+            <option value="6" data-resource="A">Graduation</option>
+            <option value="7" data-resource="B">Photobox Cream</option>
+            <option value="8" data-resource="B">Lift Photobox</option>
+          </select>
+        </label>
+
+        <label
+          >Slot Waktu
+          <select id="slot" required>
+            <option value="">-- Pilih Tanggal & Sesi Dahulu --</option>
+          </select>
+        </label>
+
+        <label
+          >Nama Pemesan
+          <input type="text" id="nama" required />
+        </label>
+        <label
+          >No HP
+          <input type="text" id="hp" required />
+        </label>
+        <label
+          >Instagram
+          <input type="text" id="instagram" />
+        </label>
+        <label
+          >Email
+          <input type="email" id="email" />
+        </label>
+
+        <button type="submit" class="cta">Konfirmasi Booking</button>
+      </form>
+
+      <div id="hasilBooking" class="card result hidden"></div>
+    </section>
+
+    <!-- PRICELIST -->
+    <section id="pricelist" class="page">
+      <h2>Pricelist</h2>
+
+      <div class="price-grid">
+        <div class="card">
+          <h3>Self Photo</h3>
+          <ul>
+            <li>1 Orang : Rp 35.000 / 10 Menit</li>
+            <li>2 Orang : Rp 50.000 / 15 Menit</li>
+            <li>3-4 Orang : Rp 85.000 / 20 Menit</li>
+            <li>Extra Orang : Rp 20.000 / orang (jika lebih dari 4)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Family / Birthday / Maternity</h3>
+          <ul>
+            <li>Basic : Rp 200.000 / 15 Menit</li>
+            <li>Premium : Rp 275.000 / 25 Menit</li>
+            <li>Luxury : Rp 350.000 / 45 Menit</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Prewedding & Graduation</h3>
+          <ul>
+            <li>Basic : Rp 300.000 / 30 Menit</li>
+            <li>Premium : Rp 450.000 / 45 Menit</li>
+            <li>Luxury : Rp 600.000 / 60 Menit</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Photobox & Lift Photobox</h3>
+          <ul>
+            <li>1 Orang : Rp 30.000 / 8 Menit</li>
+            <li>2 Orang : Rp 45.000 / 10 Menit</li>
+            <li>3-4 Orang : Rp 80.000 / 15 Menit</li>
+            <li>Extra Orang : Rp 15.000 / orang (jika lebih dari 4)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Additional Service</h3>
+        <ul>
+          <li>Extra Cetak : Rp 5.000</li>
+          <li>Extra 5 Menit : Rp 15.000</li>
+          <li>Extra Soft File : Rp 15.000</li>
+        </ul>
+        <p>Pembayaran dilakukan setelah sesi foto.</p>
+        <p>
+          Info lengkap:
+          <a
+            href="https://drive.google.com/drive/folders/1Fykz8m-jJBfbLsjgFunfbH2o_-Oy1-b7?usp=sharing"
+            target="_blank"
+            >Klik di sini</a
+          >
+        </p>
+      </div>
+    </section>
+
+    <!-- ESTIMASI -->
+    <section id="estimasi" class="page">
+      <h2>Hitung Estimasi Biaya</h2>
+      <form id="estimasiForm" class="card">
+        <label
+          >Pilih Kategori
+          <select id="kategoriEstimasi" required>
+            <option value="">-- Pilih Kategori --</option>
+            <option value="1">Selfphoto</option>
+            <option value="2">Family / Birthday / Maternity</option>
+            <option value="3">Prewedding / Graduation</option>
+            <option value="4">Photobox / Lift Photobox</option>
+          </select>
+        </label>
+        <label
+          >Jumlah Orang
+          <input type="number" id="jumlahOrang" min="1" value="1" required />
+        </label>
+        <button type="submit" class="cta">Hitung</button>
+      </form>
+      <div id="hasilEstimasi" class="card result hidden"></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="page">
+      <h2>Admin</h2>
+      <form id="adminForm" class="card">
+        <label
+          >Kode Admin
+          <input type="password" id="kodeAdmin" required />
+        </label>
+        <button type="submit" class="cta">Masuk</button>
+      </form>
+      <div id="adminContent" class="card hidden">
+        <h3>Daftar Booking</h3>
+        <table id="tabelBooking">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tanggal</th>
+              <th>Slot</th>
+              <th>Sesi</th>
+              <th>Resource</th>
+              <th>Nama</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="kosongBooking" class="hidden">Belum ada booking.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Kamou Photo Studio. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
